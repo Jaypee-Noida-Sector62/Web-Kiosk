@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>CampusLynx - Student Portal</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="login-wrapper">
+
+  <div class="login-left">
+    <div class="campuslynx-logo">
+      <svg class="flower" viewBox="0 0 100 100">
+        <g>
+          <circle cx="50" cy="26" r="16" fill="#e14e4e"/>
+          <circle cx="72" cy="38" r="16" fill="#f2a63c"/>
+          <circle cx="72" cy="62" r="16" fill="#f4d43c"/>
+          <circle cx="50" cy="74" r="16" fill="#4fb04a"/>
+          <circle cx="28" cy="62" r="16" fill="#3d8fd6"/>
+          <circle cx="28" cy="38" r="16" fill="#7a4fc9"/>
+          <circle cx="50" cy="50" r="17" fill="#ffffff"/>
+        </g>
+      </svg>
+      <div class="brand-text">Campus<b>Lynx</b></div>
+    </div>
+
+    <h1>Welcome to the CampusLynx!</h1>
+
+    <div class="version-info">
+      Product version: V 5.5.3<br>
+      Student Portal Version: V 6.1.2
+    </div>
+
+    <div class="notice-box">
+      &raquo; After LOGIN You must submit Bank Account details, which will be used while refund of fee (if any)<br>
+      &raquo; Please clear your browser history to get latest UI. If any issue coming while Login.<br>
+      &raquo; Please use your Enrollment Number as Login ID<br>
+      &raquo; Welcome to JIIT Noida
+    </div>
+  </div>
+
+  <div class="login-right">
+    <div class="login-form-box">
+      <img src="jiit-logo.png" alt="JIIT Logo" class="jiit-logo">
+
+      <div class="signin-title">SIGN IN TO YOUR ACCOUNT</div>
+
+      <div class="role-toggle">
+        <label><input type="radio" name="role" checked> Student</label>
+        <label><input type="radio" name="role"> Parent</label>
+      </div>
+
+      <form id="loginForm" autocomplete="off">
+        <div class="field">
+          <input type="text" id="userId" required>
+          <label for="userId">USER ID*</label>
+        </div>
+
+        <div class="field">
+          <input type="password" id="password" required>
+          <label for="password">PASSWORD*</label>
+        </div>
+
+        <div class="captcha-box">
+          <button type="button" class="captcha-refresh" id="refreshCaptcha">&#8635;</button>
+          <div class="captcha-text" id="captchaText"></div>
+        </div>
+
+        <div class="field">
+          <input type="text" id="captchaInput" required>
+          <label for="captchaInput">Enter the text as shown in the image *</label>
+        </div>
+
+        <button type="submit" class="login-btn">LOGIN</button>
+        <div class="error-msg" id="errorMsg"></div>
+      </form>
+    </div>
+  </div>
+
+</div>
+
+<script src="login.js"></script>
+</body>
+</html>
