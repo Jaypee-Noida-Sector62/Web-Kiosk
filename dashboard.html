@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>CampusLynx - Student's Result</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="dash-wrapper">
+
+  <div class="sidebar">
+    <div class="sidebar-brand">
+      <svg width="26" height="26" viewBox="0 0 100 100">
+        <rect width="45" height="45" fill="#e14e4e"/>
+        <rect x="55" width="45" height="45" fill="#3d8fd6"/>
+        <rect y="55" width="45" height="45" fill="#f2a63c"/>
+        <rect x="55" y="55" width="45" height="45" fill="#4fb04a"/>
+      </svg>
+      View My Dashboard
+    </div>
+
+    <ul class="menu" id="menu">
+      <li class="menu-item" data-menu="feedback">
+        <div class="menu-label"><span class="icon">&#128100;</span> Feed Back <span class="caret">&#9662;</span></div>
+        <ul class="submenu">
+          <li>Give Feedback</li>
+          <li>Feedback Status</li>
+        </ul>
+      </li>
+
+      <li class="menu-item" data-menu="studentinfo">
+        <div class="menu-label"><span class="icon">&#128100;</span> Student Information <span class="caret">&#9662;</span></div>
+        <ul class="submenu">
+          <li>Personal Details</li>
+          <li>Contact Details</li>
+          <li>Family Details</li>
+        </ul>
+      </li>
+
+      <li class="menu-item" data-menu="academic">
+        <div class="menu-label"><span class="icon">&#128100;</span> Academic Detail <span class="caret">&#9662;</span></div>
+        <ul class="submenu">
+          <li>Course Detail</li>
+          <li>Batch Detail</li>
+        </ul>
+      </li>
+
+      <li class="menu-item" data-menu="registration">
+        <div class="menu-label"><span class="icon">&#128100;</span> Registration <span class="caret">&#9662;</span></div>
+        <ul class="submenu">
+          <li>Subject Registration</li>
+          <li>Registration Status</li>
+        </ul>
+      </li>
+
+      <li class="menu-item" data-menu="classatt">
+        <div class="menu-label"><span class="icon">&#128100;</span> Class and Attendance <span class="caret">&#9662;</span></div>
+        <ul class="submenu">
+          <li>My Time Table</li>
+          <li>My Attendance</li>
+        </ul>
+      </li>
+
+      <li class="menu-item open" data-menu="exam">
+        <div class="menu-label"><span class="icon">&#128100;</span> Examination Detail <span class="caret">&#9662;</span></div>
+        <ul class="submenu">
+          <li>My Examination Schedule</li>
+          <li>View Event Subject Marks By Student</li>
+          <li>Student Grade Card</li>
+          <li class="selected">Student's Result</li>
+          <li>Provision Certificate Acceptance</li>
+          <li>Minor Subject Transcript Print</li>
+        </ul>
+      </li>
+
+      <li class="menu-item" data-menu="mooc">
+        <div class="menu-label"><span class="icon">&#128100;</span> MOOC Subjects <span class="caret">&#9662;</span></div>
+        <ul class="submenu">
+          <li>Available MOOC Subjects</li>
+          <li>My MOOC Subjects</li>
+        </ul>
+      </li>
+
+      <li class="menu-item" data-menu="cert">
+        <div class="menu-label"><span class="icon">&#128100;</span> Certification Course <span class="caret">&#9662;</span></div>
+        <ul class="submenu">
+          <li>Available Courses</li>
+          <li>My Certifications</li>
+        </ul>
+      </li>
+    </ul>
+  </div>
+
+  <div class="main-area">
+    <div class="topbar">
+      <div class="student-name" id="studentNameTop">PALAK MISHRA</div>
+      <div class="user-chip">
+        <div class="avatar">&#128100;</div>
+        <span id="studentNameChip">PALAK MISHRA</span> &#9662;
+      </div>
+    </div>
+
+    <div class="page-banner">&#128218; Student's Result</div>
+
+    <div class="content">
+      <div class="info-row">
+        <div class="info-field">
+          <label>Enrollment No.*</label>
+          <div class="value" id="enrollNo">2405170087</div>
+        </div>
+        <div class="info-field">
+          <label>Student Name*</label>
+          <div class="value">PALAK MISHRA</div>
+        </div>
+        <div class="info-field">
+          <label>Current Semester *</label>
+          <div class="value">5</div>
+        </div>
+      </div>
+
+      <div class="result-card">
+        <div class="card-top">&#128196;</div>
+        <table class="result-table">
+          <thead>
+            <tr>
+              <th>Semester</th>
+              <th>Grade Point</th>
+              <th>Course Credits</th>
+              <th>Earned Credits</th>
+              <th>Point Secured SGPA</th>
+              <th>Point Secured CGPA</th>
+              <th>SGPA</th>
+              <th>CGPA</th>
+            </tr>
+          </thead>
+          <tbody id="resultBody">
+            <!-- rows injected by JS -->
+          </tbody>
+        </table>
+
+        <div class="pagination-row">
+          <button>&#171;</button>
+          <button>&#8249;</button>
+          <button class="active">1</button>
+          <button>&#8250;</button>
+          <button>&#187;</button>
+        </div>
+
+        <div class="note-line"><b>Note :</b> Click on Semester to view Subject List.</div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script src="dashboard.js">
+  <!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>CampusLynx - Student's Result</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="dash-wrapper">
+
+  <div class="sidebar">
+    <div class="sidebar-brand">
+      <svg width="26" height="26" viewBox="0 0 100 100">
+        <rect width="45" height="45" fill="#e14e4e"/>
+        <rect x="55" width="45" height="45" fill="#3d8fd6"/>
+        <rect y="55" width="45" height="45" fill="#f2a63c"/>
+        <rect x="55" y="55" width="45" height="45" fill="#4fb04a"/>
+      </svg>
+      View My Dashboard
+    </div>
+
+    <ul class="menu" id="menu">
+      <li class="menu-item" data-menu="feedback">
+        <div class="menu-label"><span class="icon">&#128100;</span> Feed Back <span class="caret">&#9662;</span></div>
+        <ul class="submenu">
+          <li>Give Feedback</li>
+          <li>Feedback Status</li>
+        </ul>
+      </li>
+
+      <li class="menu-item" data-menu="studentinfo">
+        <div class="menu-label"><span class="icon">&#128100;</span> Student Information <span class="caret">&#9662;</span></div>
+        <ul class="submenu">
+          <li>Personal Details</li>
+          <li>Contact Details</li>
+          <li>Family Details</li>
+        </ul>
+      </li>
+
+      <li class="menu-item" data-menu="academic">
+        <div class="menu-label"><span class="icon">&#128100;</span> Academic Detail <span class="caret">&#9662;</span></div>
+        <ul class="submenu">
+          <li>Course Detail</li>
+          <li>Batch Detail</li>
+        </ul>
+      </li>
+
+      <li class="menu-item" data-menu="registration">
+        <div class="menu-label"><span class="icon">&#128100;</span> Registration <span class="caret">&#9662;</span></div>
+        <ul class="submenu">
+          <li>Subject Registration</li>
+          <li>Registration Status</li>
+        </ul>
+      </li>
+
+      <li class="menu-item" data-menu="classatt">
+        <div class="menu-label"><span class="icon">&#128100;</span> Class and Attendance <span class="caret">&#9662;</span></div>
+        <ul class="submenu">
+          <li>My Time Table</li>
+          <li>My Attendance</li>
+        </ul>
+      </li>
+
+      <li class="menu-item open" data-menu="exam">
+        <div class="menu-label"><span class="icon">&#128100;</span> Examination Detail <span class="caret">&#9662;</span></div>
+        <ul class="submenu">
+          <li>My Examination Schedule</li>
+          <li>View Event Subject Marks By Student</li>
+          <li>Student Grade Card</li>
+          <li class="selected">Student's Result</li>
+          <li>Provision Certificate Acceptance</li>
+          <li>Minor Subject Transcript Print</li>
+        </ul>
+      </li>
+
+      <li class="menu-item" data-menu="mooc">
+        <div class="menu-label"><span class="icon">&#128100;</span> MOOC Subjects <span class="caret">&#9662;</span></div>
+        <ul class="submenu">
+          <li>Available MOOC Subjects</li>
+          <li>My MOOC Subjects</li>
+        </ul>
+      </li>
+
+      <li class="menu-item" data-menu="cert">
+        <div class="menu-label"><span class="icon">&#128100;</span> Certification Course <span class="caret">&#9662;</span></div>
+        <ul class="submenu">
+          <li>Available Courses</li>
+          <li>My Certifications</li>
+        </ul>
+      </li>
+    </ul>
+  </div>
+
+  <div class="main-area">
+    <div class="topbar">
+      <div class="student-name" id="studentNameTop">PALAK MISHRA</div>
+      <div class="user-chip">
+        <div class="avatar">&#128100;</div>
+        <span id="studentNameChip">PALAK MISHRA</span> &#9662;
+      </div>
+    </div>
+
+    <div class="page-banner">&#128218; Student's Result</div>
+
+    <div class="content">
+      <div class="info-row">
+        <div class="info-field">
+          <label>Enrollment No.*</label>
+          <div class="value" id="enrollNo">2405170087</div>
+        </div>
+        <div class="info-field">
+          <label>Student Name*</label>
+          <div class="value">PALAK MISHRA</div>
+        </div>
+        <div class="info-field">
+          <label>Current Semester *</label>
+          <div class="value">5</div>
+        </div>
+      </div>
+
+      <div class="result-card">
+        <div class="card-top">&#128196;</div>
+        <table class="result-table">
+          <thead>
+            <tr>
+              <th>Semester</th>
+              <th>Grade Point</th>
+              <th>Course Credits</th>
+              <th>Earned Credits</th>
+              <th>Point Secured SGPA</th>
+              <th>Point Secured CGPA</th>
+              <th>SGPA</th>
+              <th>CGPA</th>
+            </tr>
+          </thead>
+          <tbody id="resultBody">
+            <!-- rows injected by JS -->
+          </tbody>
+        </table>
+
+        <div class="pagination-row">
+          <button>&#171;</button>
+          <button>&#8249;</button>
+          <button class="active">1</button>
+          <button>&#8250;</button>
+          <button>&#187;</button>
+        </div>
+
+        <div class="note-line"><b>Note :</b> Click on Semester to view Subject List.</div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+  menu.querySelectorAll(".submenu li").forEach(li => {
+  if (li.textContent === "Student's Result") {
+    li.onclick = () => window.location.href = "dashboard.html";
+  }
+});
+<script src="dashboard.js"></script>
+</body>
+</html>
+
+</script>
+</body>
+</html>
