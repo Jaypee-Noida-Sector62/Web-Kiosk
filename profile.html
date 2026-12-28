@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>CampusLynx - Personal Information</title>
+<link rel="stylesheet" href="style.css">
+<style>
+  .demo { background: #fff3cd; text-align: center; padding: 8px; font-size: 13px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 24px 40px; }
+  .photo { width: 135px; height: 135px; border: 1px dashed #888; display: flex;
+           align-items: center; justify-content: center; font-size: 13px; }
+  .grid .info-field { align-self: end; }
+</style>
+</head>
+<body>
+<div class="dash-wrapper">
+  <div class="sidebar">
+    <div class="sidebar-brand">View My Dashboard</div>
+    <ul class="menu" id="menu"></ul>
+  </div>
+
+  <div class="main-area">
+    <div class="topbar">
+      <div class="student-name">PALAK MISHRA</div>
+      <div class="user-chip">&#128100; STUDENT</div>
+    </div>
+    <div class="page-banner">&#128100; Student Personal Information</div>
+    <div class="demo">Official record</div>
+    <div class="content">
+      <div class="result-card" style="padding-bottom:26px">
+        <div class="grid" id="grid"><div class="photo">Student Photo</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  const menus = {
+    "Feed Back": ["Give Feedback", "Feedback Status"],
+    "Student Information": ["Personal Details", "Contact Details", "Family Details"],
+    "Academic Detail": ["Course Detail", "Batch Detail"],
+    "Registration": ["Subject Registration", "Registration Status"],
+    "Class and Attendance": ["My Time Table", "My Attendance"],
+    "Examination Detail": ["My Examination Schedule", "Student Grade Card", "Student's Result"],
+    "MOOC Subjects": ["Available MOOC Subjects", "My MOOC Subjects"],
+    "Certification Course": ["Available Courses", "My Certifications"]
+  };
+  const menu = document.getElementById("menu");
+  for (const [title, items] of Object.entries(menus)) {
+    const li = document.createElement("li");
+    li.className = "menu-item" + (title === "Student Information" ? " open" : "");
+    li.innerHTML = `<div class="menu-label">&#128100; ${title} <span class="caret">&#9662;</span></div>
+      <ul class="submenu">${items.map(i =>
+        `<li class="${i === "Personal Details" ? "selected" : ""}">${i}</li>`).join("")}</ul>`;
+    li.querySelector(".menu-label").onclick = () => li.classList.toggle("open");
+    menu.appendChild(li);
+  }
+
+  const data = {
+    "Enrollment No": "2405170087", "Student Name": "PALAK MISHRA", "Program": "BCA",
+    "Branch": "BCA", "Batch": "62", "Semester No": "5", "Date Of Birth": "08-08-2006",
+    "Gender": "FEMALE", "Nationality": "INDIAN", "Bank Acc / No.": "XXXXXXXXXXX",
+    "Father's Name": "KUNWAR KANT MISHRA", "Mother's Name": "POOJA KUMARI"
+  };
+  for (const [label, value] of Object.entries(data)) {
+    document.getElementById("grid").insertAdjacentHTML("beforeend",
+      `<div class="info-field"><label>${label}</label><div class="value">${value}</div></div>`);
+  }
+
+  menu.querySelectorAll(".submenu li").forEach(li => {
+    if (li.textContent === "Student's Result") {
+      li.onclick = () => window.location.href = "dashboard.html";
+    }
+  });
+</script>
+</body>
+</html>
